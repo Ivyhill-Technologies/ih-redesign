@@ -62,7 +62,7 @@ practices for clients and contract evaluations.
 
 ## Technology summary
 
-React 19 pages, prerendered to static HTML at build time (Vite 6,
+React 19 pages, prerendered to static HTML at build time (Vite 8,
 `vite-react-ssg`), styled with Tailwind 4, hosted on AWS Amplify. Backend
 pieces are small AWS Lambda functions defined in Terraform. Details:
 [Architecture](02-architecture.md).
