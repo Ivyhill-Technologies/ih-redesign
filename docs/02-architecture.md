@@ -34,7 +34,7 @@ flowchart LR
 | Item | Detail |
 |---|---|
 | Framework | React 19, React Router 6 |
-| Build | Vite 6 with `vite-react-ssg`, which prerenders every route to static HTML |
+| Build | Vite 8 with `vite-react-ssg`, which prerenders every route to static HTML |
 | Styling | Tailwind 4 plus design tokens in `src/styles/tokens.css`; self-hosted Inter font |
 | Code layout | `src/pages/` (one file per route), `src/sections/` (page blocks), `src/components/` (shared UI) |
 | Hosting | AWS Amplify Hosting builds each push to `main` (production) and `staging` |

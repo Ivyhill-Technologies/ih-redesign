@@ -17,6 +17,8 @@ Releases to production, newest first. Numbers are GitHub pull requests.
   tests pin every Teams message
 - info@ivyhilltech.com temporarily removed from alert emails (unconfirmed
   subscription kept tripping the drift check)
+- Vite 6 → 8 (Rolldown replaces Rollup/esbuild) and `@vitejs/plugin-react`
+  4 → 6, upgraded together (each fails to install alone)
 
 ## 2026-11-25: Monitoring, Jira integration, security hardening
 
