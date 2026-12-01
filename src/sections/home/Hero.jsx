@@ -6,7 +6,7 @@ const STATS = [
     ["Headquarters", "Hyattsville, MD"],
     ["Federal agencies", "23 served"],
     ["ISO certifications", "3 active"],
-    ["CMMC", "Level-1 Self-Certified"],
+    ["CMMC", "CMMC L2 Conditional Self-Assessment"],
     ["GSA MAS", "Through 2030"],
 ];
 
