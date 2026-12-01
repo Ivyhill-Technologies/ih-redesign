@@ -1,12 +1,16 @@
-# Hourly drift check: does AWS still match infra/ on main?
+# Scheduled drift check: does AWS still match infra/ on main?
 # - "drift":   something was changed outside Terraform (console, CLI, another tool)
 # - "pending": main has infra/ changes nobody applied yet
 # Alerts via a GitHub issue (label "drift") and Teams; see .github/scripts/drift-alert.sh.
 # Read-only: it never changes AWS. A person decides and runs terraform apply.
 #
-# Gotcha: GitHub disables scheduled workflows in public repos after 60 days
-# without repo activity. The daily health report flags a stale drift check;
-# re-enable it under Actions → Drift check.
+# Gotchas:
+# - GitHub's cron scheduler is best-effort on public repos: an hourly cron
+#   typically fires only 2–3 times a day (every ~5–14 h). Both daily.mjs and
+#   drift-alert.sh are written for that cadence, not strict hourly runs.
+# - GitHub disables scheduled workflows in public repos after 60 days without
+#   repo activity. The daily health report checks workflow state and flags it;
+#   re-enable under Actions → Drift check.
 name: Drift check
 
 on:

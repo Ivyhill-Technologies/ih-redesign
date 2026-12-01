@@ -95,9 +95,10 @@ working on the site, without a flood of pull requests.
 **Decision:** Biome instead of Prettier + ESLint.
 **Why:** one fast tool, one config; CI runs its linter.
 
-### D12. Hourly drift detection with tracked alerts
+### D12. Scheduled drift detection with tracked alerts
 
-**Decision:** a scheduled GitHub Actions job (hourly) runs a refresh-only
+**Decision:** a scheduled GitHub Actions job (hourly cron; GitHub runs it
+~2–3×/day on public repos) runs a refresh-only
 plan (changes made outside Terraform) and a full plan (unapplied code) with
 a dedicated read-only role. Problems open one GitHub issue (label `drift`)
 and post to Teams; a daily reminder while open; auto-close on recovery. The
@@ -111,7 +112,7 @@ it would change a resource the refresh-only plan saw modified outside
 Terraform; otherwise pending. A refresh-only difference alone isn't drift,
 because computed values such as an IAM role's last-used time change by
 themselves (this caused one false positive on the first run).
-**Why:** any change outside Terraform is visible within an hour, with an
+**Why:** any change outside Terraform is visible within a few hours, with an
 audit trail, while a person still decides and applies. The pattern is
 self-contained (one workflow, one script, one role), so it can be reused
 across future projects.

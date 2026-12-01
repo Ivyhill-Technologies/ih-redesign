@@ -19,6 +19,10 @@ Releases to production, newest first. Numbers are GitHub pull requests.
   subscription kept tripping the drift check)
 - Vite 6 → 8 (Rolldown replaces Rollup/esbuild) and `@vitejs/plugin-react`
   4 → 6, upgraded together (each fails to install alone)
+- Drift check and daily health report now match GitHub Actions' actual
+  public-repo cron cadence (~2–3 runs/day instead of hourly): check workflow
+  state directly, widen the staleness threshold from 3 h to 24 h, and base
+  open-issue reminders on elapsed time (`≥ 20 h`) instead of a fixed UTC hour
 
 ## 2026-11-25: Monitoring, Jira integration, security hardening
 

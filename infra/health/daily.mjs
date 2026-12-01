@@ -182,10 +182,11 @@ const checkJiraToken = () =>
         return { ok: days > 7, warn: days <= 14, detail };
     });
 
-// Watches the hourly drift check (.github/workflows/drift.yml) from outside
-// GitHub: an open "drift" issue, a failed run, or a stale schedule (GitHub
-// disables schedules in public repos after 60 days without activity) all show
-// here. Public GitHub API, no token needed.
+// Watches the scheduled drift check (.github/workflows/drift.yml) from outside
+// GitHub: an open "drift" issue, a disabled schedule (GitHub disables schedules
+// in public repos after 60 days without activity), a stale schedule (24+ h;
+// GitHub's hourly cron only fires ~2–3×/day on public repos), or a failed run.
+// Public GitHub API, no token needed.
 const REPO = "Ivyhill-Technologies/ih-redesign";
 const checkDrift = () =>
     check("Infrastructure drift", async () => {
@@ -194,29 +195,32 @@ const checkDrift = () =>
                 headers: { accept: "application/vnd.github+json", "user-agent": "ih-site-health" },
                 signal: AbortSignal.timeout(10000),
             });
-        const [runsRes, issuesRes] = await Promise.all([
+        const [wfRes, runsRes, issuesRes] = await Promise.all([
+            gh("/actions/workflows/drift.yml"),
             gh("/actions/workflows/drift.yml/runs?per_page=1&exclude_pull_requests=true"),
             gh("/issues?labels=drift&state=open&per_page=5"),
         ]);
-        if ([403, 429].includes(runsRes.status) || [403, 429].includes(issuesRes.status)) {
+        const all = [wfRes, runsRes, issuesRes];
+        if (all.some((r) => [403, 429].includes(r.status))) {
             return { ok: true, warn: true, detail: "GitHub API rate limit; couldn't check this time" };
         }
-        if (!runsRes.ok || !issuesRes.ok) throw new Error(`GitHub API ${runsRes.status}/${issuesRes.status}`);
-        const issues = await issuesRes.json();
+        if (all.some((r) => !r.ok)) throw new Error(`GitHub API ${all.map((r) => r.status).join("/")}`);
+        const [wf, { workflow_runs: runs }, issues] = await Promise.all(all.map((r) => r.json()));
         if (issues.length) return { ok: false, detail: `${issues[0].title} (GitHub issue #${issues[0].number})` };
-        const run = (await runsRes.json()).workflow_runs?.[0];
+        if (wf.state !== "active") {
+            return { ok: false, detail: `Schedule disabled (${wf.state}): GitHub → Actions → Drift check → Enable` };
+        }
+        const run = runs?.[0];
         if (!run) return { ok: false, detail: "The drift check has never run" };
         const hours = (Date.now() - Date.parse(run.created_at)) / 3600000;
-        if (hours > 3) {
-            return {
-                ok: false,
-                detail: `Last ran ${Math.round(hours)} h ago. Schedule may be disabled: GitHub → Actions → Drift check → Enable`,
-            };
+        if (hours > 24) {
+            return { ok: false, detail: `Last ran ${Math.round(hours)} h ago; GitHub schedule may be stuck` };
         }
         if (run.status === "completed" && run.conclusion !== "success") {
             return { ok: false, detail: `Last run ${run.conclusion}; drift can't be ruled out` };
         }
-        return { ok: true, detail: `AWS matches infra/ (checked ${Math.max(1, Math.round(hours * 60))} min ago)` };
+        const ago = hours < 2 ? `${Math.max(1, Math.round(hours * 60))} min` : `${Math.round(hours)} h`;
+        return { ok: true, detail: `AWS matches infra/ (checked ${ago} ago)` };
     });
 
 const checkClientErrors = () =>

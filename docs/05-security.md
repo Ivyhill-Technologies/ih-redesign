@@ -120,12 +120,13 @@ Everything reachable from the internet, and what protects it:
 - **Encrypted secrets**: Parameter Store `SecureString` (AWS KMS).
 - **Terraform state** in a private, versioned S3 bucket with locking.
 - **Log retention** of 30 days on every log group.
-- **Hourly drift detection**: a scheduled GitHub Actions job compares live
+- **Scheduled drift detection**: a scheduled GitHub Actions job compares live
   AWS with `infra/` on `main` using a read-only role. Changes made outside
   Terraform (console, CLI, other tools) and merged-but-unapplied changes
   open a tracked GitHub issue and a Teams alert, with a daily reminder until
-  resolved. The daily health report independently verifies the check is
-  running, so a disabled schedule can't hide drift.
+  resolved. The daily health report independently verifies the workflow is
+  active and ran within the last 24 hours, so a disabled schedule can't hide
+  drift.
 - **Change review**: `CODEOWNERS` requests the site owner's review on every
   pull request touching infrastructure, CI, security headers, build
   configuration or dependencies; the `plan` check shows each one's exact
@@ -164,7 +165,7 @@ Everything reachable from the internet, and what protects it:
 | Vulnerable dependency | Known CVE in a library | Dependabot updates; CI-tested; static output limits exploitability | Low |
 | Compromised CI | Malicious workflow change | Read-only tokens; read-only AWS role; workflow changes go through protected PRs | Low |
 | Accidental production break | Bad change merged | Required checks, staging for risky changes, fast rollback, daily health checks | Low |
-| Unauthorized or accidental AWS change | Console edit to a Lambda, IAM role, or alarm | Hourly drift detection with tracked issue and Teams alert; Terraform restores the defined state | Low; detected within ~1 hour |
+| Unauthorized or accidental AWS change | Console edit to a Lambda, IAM role, or alarm | Scheduled drift detection with tracked issue and Teams alert; Terraform restores the defined state | Low; detected within a few hours |
 | Infra change slipped through review | PR that deletes or replaces a resource | `plan` on every PR shows destroys/replacements; CODEOWNERS review; humans apply | Low |
 | Expired integration credential | Jira token lapses silently | Expiry tracked; Highest-priority reminder ticket at 14 days; daily ❌ at 7 days | Very low |
 

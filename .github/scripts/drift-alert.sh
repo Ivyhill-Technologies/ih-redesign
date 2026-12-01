@@ -5,7 +5,7 @@
 # STATUS: clean | drift | pending | error
 # One GitHub issue (label "drift") tracks an open problem:
 #   new problem      → open issue + 🚨 Teams card
-#   still open       → once a day (13:00 UTC run): comment + ⏰ Teams card
+#   still open       → ~daily (≥20 h since last update): comment + ⏰ Teams card
 #   back to clean    → close issue + ✅ Teams card
 # Needs: GH_TOKEN, STATUS, RUN_URL, AWS credentials (for the Teams webhook).
 set -euo pipefail
@@ -83,13 +83,17 @@ $summary
 - The change was a mistake → \`cd infra && terraform apply\` puts AWS back to match the code.
 - The change should stay → update \`infra/\` to match, in a pull request, then apply.
 
-This issue closes itself on the next clean hourly check."
+This issue closes itself on the next clean drift check."
 
 if [[ -z "$issue" ]]; then
     url=$(gh issue create --title "$title" --label drift --body "$body")
     post "🚨 $title" Attention "$what"$'\n\n'"$bullets" "$url"
-elif [[ "$(date -u +%H)" == 13 ]]; then
-    url=$(gh issue view "$issue" --json url --jq .url)
-    gh issue comment "$issue" --body "Still open. $body"
-    post "⏰ Still open: $title" Warning "$what"$'\n\n'"$bullets" "$url"
+else
+    # GitHub's cron drops many hourly slots, so check elapsed time rather than a fixed hour.
+    read -r url age < <(gh issue view "$issue" --json url,createdAt,comments \
+        --jq '[.url, (now - ([.createdAt, .comments[].createdAt] | map(sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601) | max) | floor)] | @tsv')
+    if (( age >= 72000 )); then
+        gh issue comment "$issue" --body "Still open. $body"
+        post "⏰ Still open: $title" Warning "$what"$'\n\n'"$bullets" "$url"
+    fi
 fi

@@ -148,16 +148,18 @@ enforced by CI, so fix it locally with the command above.
   apply. CI never applies. If infra/ starts using a new AWS service, add its
   read actions to that role's policy, or the plan fails with AccessDenied.
 - **Drift check** (`.github/workflows/drift.yml`, script
-  `.github/scripts/drift-alert.sh`): hourly on `main`, read-only role
+  `.github/scripts/drift-alert.sh`): scheduled on `main` (hourly cron, which
+  GitHub runs ~2–3×/day on public repos), read-only role
   `ih-redesign-terraform-drift` (`infra/ci.tf`, trusted only for
   `refs/heads/main`). Clean = the full plan has no changes. Drift = the full
   plan would change a resource the refresh-only plan saw changed or deleted
   outside Terraform. Pending = full-plan changes with no such match
   (unapplied code). Refresh-only alone isn't drift: computed values change by
   themselves (an IAM role's last-used time showed up as a false positive). Problems open one GitHub issue labeled `drift` + a Teams
-  card, remind daily at 13:00 UTC, auto-close on a clean run. The health
-  report's "Infrastructure drift" check watches it (GitHub disables
-  schedules after 60 days of inactivity in public repos). Never change
+  card, remind ~daily (`≥ 20h` since last update), auto-close on a clean run.
+  The health report's "Infrastructure drift" check verifies the workflow is
+  `active` (GitHub disables schedules after 60 days of inactivity in public
+  repos) and ran within the last 24 hours. Never change
   `infra/`-managed resources in the console; fix drift with `terraform apply`
   or a PR. Both CI roles share `local.terraform_read_statements`: add read
   actions there when infra/ uses a new AWS service.

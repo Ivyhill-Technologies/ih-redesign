@@ -67,6 +67,7 @@ beforeEach(() => {
         pageStatus: {}, // path → status, default 200
         contactStatus: 400,
         driftIssues: [],
+        driftWorkflow: { state: "active" },
         driftRun: { created_at: new Date(NOW - 30 * 60000).toISOString(), status: "completed", conclusion: "success" },
         alarms: [{ AlarmName: "ih-contact-ses-failures", StateValue: "OK" }],
         jobs: [{ status: "SUCCEED", endTime: new Date("2026-11-26T15:30:00Z"), commitId: "abc1234def" }],
@@ -109,6 +110,7 @@ beforeEach(() => {
             return new Response(null, { status: 202 });
         }
         if (url === CONTACT) return new Response(null, { status: world.contactStatus });
+        if (url.endsWith("/actions/workflows/drift.yml")) return Response.json(world.driftWorkflow);
         if (url.includes("/actions/workflows/drift.yml/runs")) return Response.json({ workflow_runs: [world.driftRun] });
         if (url.includes("/issues?labels=drift")) return Response.json(world.driftIssues);
         if (redirects[url]) return new Response(null, { status: 301, headers: { location: redirects[url] } });
@@ -196,6 +198,35 @@ test("daily report: GitHub rate limit is a warning, not a failure", async (t) =>
     const result = await handler({});
     assert.equal(result.failed, 0);
     t.assert.snapshot(readable(posted[0]));
+});
+
+test("daily report: 9-hour-old drift run passes despite GitHub cron jitter", async () => {
+    world.driftRun.created_at = new Date(NOW - 9 * 3600000).toISOString();
+    const result = await handler({});
+    assert.equal(result.failed, 0);
+    const drift = result.results.find((r) => r.name === "Infrastructure drift");
+    assert.deepEqual(drift, { name: "Infrastructure drift", ok: true, detail: "AWS matches infra/ (checked 9 h ago)" });
+});
+
+test("daily report: disabled or 24h+ stale drift schedule fails", async () => {
+    world.driftWorkflow = { state: "disabled_inactivity" };
+    let result = await handler({});
+    let drift = result.results.find((r) => r.name === "Infrastructure drift");
+    assert.deepEqual(drift, {
+        name: "Infrastructure drift",
+        ok: false,
+        detail: "Schedule disabled (disabled_inactivity): GitHub → Actions → Drift check → Enable",
+    });
+
+    world.driftWorkflow = { state: "active" };
+    world.driftRun.created_at = new Date(NOW - 26 * 3600000).toISOString();
+    result = await handler({});
+    drift = result.results.find((r) => r.name === "Infrastructure drift");
+    assert.deepEqual(drift, {
+        name: "Infrastructure drift",
+        ok: false,
+        detail: "Last ran 26 h ago; GitHub schedule may be stuck",
+    });
 });
 
 // ---- Contact form alarms ----
