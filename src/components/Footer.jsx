@@ -98,8 +98,8 @@ export function Footer() {
                             </li>
                             <li className="flex gap-2.5 items-center">
                                 <Icon.Phone size={14} className="text-ivy-green-400 shrink-0" />
-                                <a href="tel:+13014771080" className="text-white/[0.78] no-underline hover:text-white">
-                                    +1 (301) 477-1080
+                                <a href="tel:+13012788809" className="text-white/[0.78] no-underline hover:text-white">
+                                    +1 (301) 278-8809
                                 </a>
                             </li>
                             <li className="flex gap-2.5 items-center">
