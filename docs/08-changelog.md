@@ -4,6 +4,7 @@ Releases to production, newest first. Numbers are GitHub pull requests.
 
 ## Unreleased
 
+- Footer and contact form phone number is now +1 (301) 278-8809
 - Unit tests for the contact form rules and the contact Lambda, run in CI
 - Hero's rotating text respects the OS "reduce motion" setting
 - README: live link and screenshot
@@ -19,6 +20,8 @@ Releases to production, newest first. Numbers are GitHub pull requests.
   subscription kept tripping the drift check)
 - Vite 6 → 8 (Rolldown replaces Rollup/esbuild) and `@vitejs/plugin-react`
   4 → 6, upgraded together (each fails to install alone)
+- Capability statement PDF: Joe Heary's title is now Executive VP & COO
+- `npm update`: minor/patch updates within existing ranges (lockfile only)
 
 ## 2026-11-25: Monitoring, Jira integration, security hardening
 
