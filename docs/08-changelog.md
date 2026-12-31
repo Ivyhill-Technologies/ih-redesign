@@ -20,6 +20,7 @@ Releases to production, newest first. Numbers are GitHub pull requests.
 - Vite 6 → 8 (Rolldown replaces Rollup/esbuild) and `@vitejs/plugin-react`
   4 → 6, upgraded together (each fails to install alone)
 - Capability statement PDF: Joe Heary's title is now Executive VP & COO
+- `npm update`: minor/patch updates within existing ranges (lockfile only)
 
 ## 2026-11-25: Monitoring, Jira integration, security hardening
 
