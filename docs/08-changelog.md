@@ -4,7 +4,7 @@ Releases to production, newest first. Numbers are GitHub pull requests.
 
 ## Unreleased
 
-- Footer phone number is now +1 (301) 278-8809
+- Footer and contact form phone number is now +1 (301) 278-8809
 - Unit tests for the contact form rules and the contact Lambda, run in CI
 - Hero's rotating text respects the OS "reduce motion" setting
 - README: live link and screenshot

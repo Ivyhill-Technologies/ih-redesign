@@ -353,8 +353,8 @@ export function ContactForm() {
                                     <span className="mt-0.5 text-ivy-green-700 shrink-0">
                                         <Icon.Phone size={16} />
                                     </span>
-                                    <a href="tel:+13014771080" className="text-fg-2 no-underline hover:text-ivy-green-700">
-                                        +1 (301) 477-1080
+                                    <a href="tel:+13012788809" className="text-fg-2 no-underline hover:text-ivy-green-700">
+                                        +1 (301) 278-8809
                                     </a>
                                 </li>
                                 <li className="flex items-start gap-3">
