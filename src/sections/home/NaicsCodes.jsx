@@ -37,7 +37,7 @@ export function NaicsCodes() {
                         </p>
                         <div className="flex gap-3 flex-wrap">
                             <a
-                                href="/documents/Ivyhill-Capability-Statement-2026.pdf"
+                                href="/documents/Ivyhill-Capability-Statement-2027.pdf"
                                 target="_blank"
                                 rel="noopener"
                                 className="btn btn-primary no-underline"

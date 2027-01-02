@@ -89,7 +89,7 @@ export function AboutPage() {
                         </div>
                         <div className="flex flex-col gap-3 md:items-end">
                             <a
-                                href="/documents/Ivyhill-Capability-Statement-2026.pdf"
+                                href="/documents/Ivyhill-Capability-Statement-2027.pdf"
                                 target="_blank"
                                 rel="noopener"
                                 className="btn btn-primary no-underline"

@@ -4,6 +4,9 @@ Releases to production, newest first. Numbers are GitHub pull requests.
 
 ## Unreleased
 
+- Capability statement updated for 2027; contract vehicles now include those on
+  the Contracts page (SeaPort-NxG, SBA 8(a), SHIELD IDIQ added), 8(a) STARS III
+  removed. The 2026 PDF stays at its old URL
 - Footer and contact form phone number is now +1 (301) 278-8809
 - Unit tests for the contact form rules and the contact Lambda, run in CI
 - Hero's rotating text respects the OS "reduce motion" setting
