@@ -32,7 +32,7 @@ export function ContractsPage() {
                         </div>
                         <div className="flex md:justify-end">
                             <a
-                                href="/documents/Ivyhill-Capability-Statement-2026.pdf"
+                                href="/documents/Ivyhill-Capability-Statement-2027.pdf"
                                 target="_blank"
                                 rel="noopener"
                                 className="btn btn-primary no-underline"

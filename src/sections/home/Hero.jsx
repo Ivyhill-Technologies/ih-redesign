@@ -87,7 +87,7 @@ export function Hero() {
                         </p>
                         <div className="flex gap-3 flex-wrap items-center">
                             <a
-                                href="/documents/Ivyhill-Capability-Statement-2026.pdf"
+                                href="/documents/Ivyhill-Capability-Statement-2027.pdf"
                                 target="_blank"
                                 rel="noopener"
                                 className="btn bg-ivy-green-500 text-ink-1000 hover:bg-ivy-green-400 border-transparent no-underline"

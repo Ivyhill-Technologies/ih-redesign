@@ -378,7 +378,7 @@ export function ContactForm() {
                                 let us route you to the correct contract vehicle for efficient procurement.
                             </p>
                             <a
-                                href="/documents/Ivyhill-Capability-Statement-2026.pdf"
+                                href="/documents/Ivyhill-Capability-Statement-2027.pdf"
                                 target="_blank"
                                 rel="noopener"
                                 className="btn btn-secondary no-underline"

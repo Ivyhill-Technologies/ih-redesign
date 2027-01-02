@@ -182,7 +182,7 @@ export function Header() {
                                             <div className="mt-auto">
                                                 <NavigationMenu.Link asChild>
                                                     <a
-                                                        href="/documents/Ivyhill-Capability-Statement-2026.pdf"
+                                                        href="/documents/Ivyhill-Capability-Statement-2027.pdf"
                                                         target="_blank"
                                                         rel="noopener"
                                                         className="btn bg-ivy-green-500 text-ink-1000 hover:bg-ivy-green-400 border-transparent w-full justify-center no-underline"
@@ -211,7 +211,7 @@ export function Header() {
                     <span className="flex-1" />
 
                     <a
-                        href="/documents/Ivyhill-Capability-Statement-2026.pdf"
+                        href="/documents/Ivyhill-Capability-Statement-2027.pdf"
                         target="_blank"
                         rel="noopener"
                         className="hidden lg:inline-flex btn btn-primary whitespace-nowrap no-underline"
@@ -318,7 +318,7 @@ export function Header() {
                             </NavLink>
                         ))}
                         <a
-                            href="/documents/Ivyhill-Capability-Statement-2026.pdf"
+                            href="/documents/Ivyhill-Capability-Statement-2027.pdf"
                             target="_blank"
                             rel="noopener"
                             className="btn btn-primary no-underline justify-center mt-6"
