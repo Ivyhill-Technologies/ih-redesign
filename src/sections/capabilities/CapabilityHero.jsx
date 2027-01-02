@@ -20,7 +20,7 @@ export function CapabilityHero({ eyebrow = "Capability", title, lede }) {
                 </h1>
                 <p className="text-[16px] md:text-[18px] leading-[1.55] text-ink-300 max-w-[640px] m-0 mb-8">{lede}</p>
                 <a
-                    href="/documents/Ivyhill-Capability-Statement-2026.pdf"
+                    href="/documents/Ivyhill-Capability-Statement-2027.pdf"
                     target="_blank"
                     rel="noopener"
                     className="btn bg-ivy-green-500 text-ink-1000 hover:bg-ivy-green-400 border-transparent no-underline"

@@ -21,7 +21,7 @@ const COLS = [
             { label: "About Ivyhill", href: "/about" },
             { label: "Contract vehicles", href: "/contracts" },
             { label: "AI integration", href: "/ai" },
-            { label: "Capability statement", href: "/documents/Ivyhill-Capability-Statement-2026.pdf", external: true },
+            { label: "Capability statement", href: "/documents/Ivyhill-Capability-Statement-2027.pdf", external: true },
             { label: "Past performance", href: "/#past-performance" },
             { label: "NAICS codes", href: "/#naics" },
         ],
@@ -62,7 +62,7 @@ export function Footer() {
                     </div>
                     <div className="flex flex-wrap gap-3 shrink-0">
                         <a
-                            href="/documents/Ivyhill-Capability-Statement-2026.pdf"
+                            href="/documents/Ivyhill-Capability-Statement-2027.pdf"
                             target="_blank"
                             rel="noopener"
                             className="inline-flex items-center gap-2 rounded px-4 py-2.5 text-[13px] font-semibold no-underline bg-ivy-green-500 text-ink-1000 hover:bg-ivy-green-400 transition-colors"
